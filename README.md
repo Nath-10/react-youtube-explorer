@@ -9,7 +9,7 @@ A React app that loads videos from a YouTube channel with the YouTube Data API a
 - **Dark and light themes:** a toggle button, with the theme shared through React Context.
 - **Responsive grid:** CSS grid fits the number of columns to the screen.
 - **Sticky top bar:** search and the theme button stay in view while you scroll.
-- **Loading state:** a message shows while the videos are being fetched.
+- **Loading and error states:** a message shows while the videos are being fetched, and another if the request fails.
 
 ## Tech stack
 
@@ -58,7 +58,3 @@ src/
     Youtube.jsx            fetching, search and video grid
     style.css              layout and theme styles
 ```
-
-## Known limitation
-
-If the request fails, the error is only logged to the browser console and the loading message stays on screen.

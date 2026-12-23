@@ -7,6 +7,7 @@ import { FaFaceSadTear } from "react-icons/fa6";
 function Youtube() {
     const [video,setVideo] = useState([]);
     const [loading,setLoading] = useState(true);
+    const [error,setError] = useState(false);
     const [search,setSearch] = useState("");
     const {isDark,setIsDark} = useContext(ThemeContext);
     const apiKey = import.meta.env.VITE_YOUTUBE_API_KEY;
@@ -19,17 +20,25 @@ function Youtube() {
                     const data = await fetch(
                       `https://www.googleapis.com/youtube/v3/search?key=${apiKey}&channelId=UCYFQ33UIPERYx8-ZHucZbDA&part=snippet,id&maxResults=100`,
                     );
+                    if (!data.ok) {
+                        throw new Error(`YouTube API responded with status ${data.status}`);
+                    }
                     const response = await data.json();
                     setVideo(response.items);
-                    setLoading(false);
                 } catch (error) {
                     console.log("failed to fetch the videos",error);
-                } 
+                    setError(true);
+                } finally {
+                    setLoading(false);
+                }
             }
             fetchVideos();
     },[]);
     if(loading){
        return <p>loading....</p>
+    }
+    if(error){
+       return <p role="alert">Could not load the videos. Please try again later.</p>
     }
     const filteredVideo = video.filter((single)=>{
         return single.snippet.title.toLowerCase().includes(search.toLocaleLowerCase());
