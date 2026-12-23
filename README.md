@@ -1,16 +1,64 @@
-# React + Vite
+# YouTube Channel Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React app that loads videos from a YouTube channel with the YouTube Data API and shows them in a searchable grid. Click a video to open it on YouTube.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Live search:** filters the loaded videos by title as you type.
+- **Empty results:** shows a "video not found" message when nothing matches.
+- **Dark and light themes:** a toggle button, with the theme shared through React Context.
+- **Responsive grid:** CSS grid fits the number of columns to the screen.
+- **Sticky top bar:** search and the theme button stay in view while you scroll.
+- **Loading state:** a message shows while the videos are being fetched.
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19, Vite, Context API, YouTube Data API v3, React Icons, plain CSS
 
-## Expanding the Oxlint configuration
+## Run it locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+You need Node.js and a [YouTube Data API key](https://developers.google.com/youtube/v3/getting-started).
+
+**1. Clone and install**
+
+```bash
+git clone https://github.com/Nath-10/react-youtube-explorer.git
+cd react-youtube-explorer
+npm install
+```
+
+**2. Add your API key**
+
+Create a file named `.env` in the project root:
+
+```
+VITE_YOUTUBE_API_KEY=your_key_here
+```
+
+`.env` is in `.gitignore`, so the key stays out of the repository. Vite does include `VITE_` variables in the built site, so restrict the key in Google Cloud before you deploy.
+
+**3. Start the app**
+
+```bash
+npm run dev
+```
+
+## Show a different channel
+
+Change the `channelId` value in the request URL in `src/Components/Youtube/Youtube.jsx`.
+
+## Project structure
+
+```
+src/
+  App.jsx                  renders the dashboard
+  Components/Youtube/
+    ThemeContext.js        theme context
+    ThemeToggle.jsx        theme state and provider
+    Youtube.jsx            fetching, search and video grid
+    style.css              layout and theme styles
+```
+
+## Known limitation
+
+If the request fails, the error is only logged to the browser console and the loading message stays on screen.
